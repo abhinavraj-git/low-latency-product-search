@@ -4,20 +4,20 @@ negation : the shopper rules something out ("shirt without stripes", "sugar free
 number   : the shopper gives a size or amount ("64gb memory card", "size 10 shoes")
 ordinary : neither
 
-The rules were written by reading training queries only.
+The rules were written by reading training queries only. Test queries that look like a
+negation were then judged one by one (by Claude, an AI model), because slogans and book
+titles such as "rebel without a crew" fool any rule. See benchmark/negation_test_labels.csv.
 
-    python -m product_search.data.slices           # writes data/processed/queries.parquet
-    python -m product_search.data.slices --check   # check 100 test queries by hand, y or n
+    python -m product_search.data.slices    # writes data/processed/queries.parquet
 """
 
-import argparse
 import re
 from pathlib import Path
 
 import polars as pl
 
 OUT = Path("data/processed")
-CHECK_FILE = Path("results/slice_check.csv")
+LABELS = Path("benchmark/negation_test_labels.csv")
 
 # Phrases that contain a negation word but rule nothing out: titles, slogans, faults, product names
 NOT_A_CONSTRAINT = re.compile(
@@ -80,85 +80,36 @@ def build() -> pl.DataFrame:
     pairs = pl.read_parquet(OUT / "pairs.parquet")
     queries = pairs.select("query_id", "query", "fold").unique().sort("query_id")
     tags = [negation(q) for q in queries["query"]]
-    return queries.with_columns(
+    queries = queries.with_columns(
         pl.Series("cue", [t[0] for t in tags], dtype=pl.String),
         pl.Series("excluded", [t[1] for t in tags], dtype=pl.String),
         pl.Series("number", [has_number(q) for q in queries["query"]]),
         pl.col("query").str.split(" ").list.len().alias("n_words"),
-    ).with_columns(pl.col("cue").is_not_null().alias("negation"))
-
-
-def check(queries: pl.DataFrame) -> None:
-    """Show 100 test queries one by one and save each answer. Quit with q, run again to continue."""
-    test = queries.filter(pl.col("fold") == "test")
-    sample = pl.concat(
-        [
-            test.filter(pl.col("cue") == "without")
-            .sample(40, seed=0)
-            .with_columns(tag=pl.lit("without")),
-            test.filter(pl.col("cue") == "not")
-            .sample(40, seed=0)
-            .with_columns(tag=pl.lit("not")),
-            test.filter(pl.col("number") & ~pl.col("negation"))
-            .sample(20, seed=0)
-            .with_columns(tag=pl.lit("number")),
-        ]
     )
-    answers = {}
-    if CHECK_FILE.exists():
-        answers = dict(
-            pl.read_csv(CHECK_FILE).select("query_id", "correct").iter_rows()
-        )
 
-    for i, row in enumerate(sample.iter_rows(named=True), 1):
-        if row["query_id"] in answers:
-            continue
-        question = (
-            "gives a size or amount?"
-            if row["tag"] == "number"
-            else f"rules out: {row['excluded']}?"
-        )
-        print(f"\n[{i}/100]  {row['query']}\n          {question}")
-        answer = ""
-        while answer not in ("y", "n", "q"):
-            answer = input("          y / n / q: ").strip().lower()
-        if answer == "q":
-            break
-        answers[row["query_id"]] = answer
-        done = sample.filter(pl.col("query_id").is_in(list(answers)))
-        done = done.with_columns(
-            pl.col("query_id")
-            .replace_strict(answers, return_dtype=pl.String)
-            .alias("correct")
-        )
-        CHECK_FILE.parent.mkdir(exist_ok=True)
-        done.select("query_id", "tag", "query", "correct").write_csv(CHECK_FILE)
-
-    if answers:
-        done = pl.read_csv(CHECK_FILE)
-        print()
-        for tag in ("without", "not", "number"):
-            part = done.filter(pl.col("tag") == tag)
-            print(f"{tag:<8} {(part['correct'] == 'y').sum()} of {part.height} correct")
+    # Test: use the judged labels. Train and val: trust the rules, except "not", which is too noisy.
+    labels = pl.read_csv(LABELS).select("query_id", "is_constraint")
+    queries = queries.join(labels, on="query_id", how="left").sort("query_id")
+    missing = queries.filter((pl.col("fold") == "test") & pl.col("cue").is_not_null() & pl.col("is_constraint").is_null())
+    assert missing.height == 0, f"{missing.height} test queries have no label in {LABELS}"
+    by_rule = pl.col("cue").is_in(["without", "no", "free"]).fill_null(False)
+    return queries.with_columns(
+        pl.when(pl.col("fold") == "test")
+        .then(pl.col("is_constraint").fill_null(False))
+        .otherwise(by_rule)
+        .alias("negation"),
+        (pl.col("cue").is_null() & ~pl.col("number")).alias("ordinary"),
+    ).drop("is_constraint")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-
     queries = build()
     queries.write_parquet(OUT / "queries.parquet")
     for fold in ("train", "val", "test"):
         part = queries.filter(pl.col("fold") == fold)
-        cues = "  ".join(f"{cue}: {(part['cue'] == cue).sum()}" for cue in CUES)
-        ordinary = part.filter(~pl.col("negation") & ~pl.col("number")).height
-        print(
-            f"{fold:<5}  negation: {part['negation'].sum()} ({cues})  number: {part['number'].sum()}  ordinary: {ordinary}"
-        )
-
-    if args.check:
-        check(queries)
+        found = part.filter("negation")
+        cues = "  ".join(f"{cue}: {(found['cue'] == cue).sum()}" for cue in CUES)
+        print(f"{fold:<5}  negation: {found.height} ({cues})  number: {part['number'].sum()}  ordinary: {part['ordinary'].sum()}")
 
 
 if __name__ == "__main__":
