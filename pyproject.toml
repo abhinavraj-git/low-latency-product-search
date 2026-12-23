@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "low-latency-product-search"
+version = "0.1.0"
+description = "Hybrid product search with a distilled reranker, measured against a 100 ms p99 latency budget on a laptop CPU."
+authors = [{ name = "Abhinav Raj" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "polars>=1.0",
+    "pyarrow>=14",
+    "bm25s>=0.2",
+    "PyStemmer>=2.2",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

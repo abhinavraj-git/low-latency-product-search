@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+/data/
+/checkpoints/
+/onnx/
+*.parquet
+*.npy
+*.pt
+*.onnx
+node_modules/
+.next/
