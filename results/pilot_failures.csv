@@ -1,0 +1,51 @@
+pair_id,query_a,says_without,ms-marco-L6 without,ms-marco-L6 with,bge-reranker-v2-m3 without,bge-reranker-v2-m3 with
+1,1 ml syringe without needle,false,true,false,true,true
+2,vessel sink pop up drain without overflow,true,true,false,true,false
+3,magnetic eyelashes without eyeliner,true,true,true,true,true
+4,leather belt without buckle,true,true,false,true,true
+5,stainless steel mixing bowls without lids,true,true,true,true,true
+6,reading sunglasses without bifocal,false,true,false,true,true
+7,womens pantyhose without control top,false,true,false,true,false
+8,10ft patio umbrella without base,true,true,true,true,true
+9,cast iron dutch oven without legs,false,false,true,true,true
+10,cake boxes without window,false,false,true,true,true
+11,2 pocket poly folder without prongs,true,false,true,true,true
+12,72 inch double vanity without top,false,true,false,true,true
+13,alarm clock without snooze,true,true,true,true,true
+14,alka seltzer without aspirin,false,true,true,true,true
+15,always maxi pads without wings,true,true,true,true,true
+16,wooden beads without holes,true,true,true,true,true
+17,bluetooth mouse without usb receiver,false,true,true,true,true
+18,mens swim trunks without mesh lining,true,true,true,true,true
+19,reptile calcium without d3,true,true,true,true,true
+20,horse fly mask without ears,false,true,true,true,true
+21,ceramic coffee mug without handle,true,true,true,true,true
+22,dinnerware set without mugs,true,true,false,true,true
+23,wired earbuds without microphone,true,true,true,true,true
+24,easieeaters curved utensils without shield,true,true,false,true,true
+25,picture hangers without nails,true,true,true,true,true
+26,gel nail polish without uv light,false,true,false,true,true
+27,hand sanitizer without alcohol,false,true,false,true,true
+28,hunter ceiling fan 52 inch without light,false,true,true,true,true
+29,hydrocolloid dressing without border,true,true,true,true,true
+30,kids flossers without fluoride,true,true,true,true,true
+31,kids sleep gummies without melatonin,false,true,false,true,false
+32,king platform bed without headboard,true,true,true,true,true
+33,laundry hamper without lid,true,true,true,true,true
+34,marshmallows without gelatin,false,true,false,true,false
+35,mp3 player with bluetooth without radio,true,true,true,true,true
+36,multitool pliers without knife,false,true,true,true,true
+37,nature made multivitamin without iron,false,true,true,true,true
+38,two handle roman tub faucet without diverter,true,true,true,true,true
+39,brown paper bags without handles,true,true,true,true,true
+40,queen air mattress without pump,true,true,true,true,false
+41,office desk chair without arms,true,true,true,true,true
+42,galaxy s20 fe case without screen protector,false,false,true,true,true
+43,womens lace bra without underwire,false,true,true,true,true
+44,weighted blanket queen without glass beads,false,true,false,true,false
+45,windex glass cleaner without ammonia,false,false,true,true,true
+46,wine glasses set without stem,false,false,true,true,true
+47,womens sneakers without laces,false,true,false,true,true
+48,womens sweatshirt without hood,true,false,true,true,true
+49,blue light glasses without magnification,true,true,true,true,true
+50,tundra tailgate handle without camera hole,true,true,true,true,true
