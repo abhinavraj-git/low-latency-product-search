@@ -39,3 +39,6 @@ date,commit,run,fold,slice,metric,value,low,high,n
 2026-12-23 21:38,d5f5e32,bm25,test,ordinary,recall@100,0.5909,0.5829,0.5991,7745
 2026-12-23 21:38,d5f5e32,bm25,test,negation,recall@100,0.4913,0.4668,0.5168,518
 2026-12-23 21:38,d5f5e32,bm25,test,number,recall@100,0.5957,0.5702,0.6221,662
+2026-12-23 21:59,0a31636,bm25,pilot_pairs,negation,pair_accuracy,0.26,0.14,0.38,50
+2026-12-23 21:59,0a31636,bm25,pilot_pairs,number,pair_accuracy,0.697,0.5604,0.8409,33
+2026-12-23 21:59,0a31636,bm25,pilot_pairs,control,pair_accuracy,1.0,1.0,1.0,17
