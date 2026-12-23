@@ -1,0 +1,17 @@
+date,commit,run,fold,slice,metric,value,low,high,n
+2026-12-23 21:18,f83bdf4,random,val,all,ndcg,0.7425,0.737,0.7484,2089
+2026-12-23 21:18,f83bdf4,random,val,all,ndcg@10,0.5737,0.5673,0.581,2089
+2026-12-23 21:18,f83bdf4,random,val,ordinary,ndcg,0.748,0.7413,0.7548,1788
+2026-12-23 21:18,f83bdf4,random,val,ordinary,ndcg@10,0.5844,0.5769,0.5916,1788
+2026-12-23 21:18,f83bdf4,random,val,negation,ndcg,0.7161,0.6918,0.7371,134
+2026-12-23 21:18,f83bdf4,random,val,negation,ndcg@10,0.4909,0.4614,0.519,134
+2026-12-23 21:18,f83bdf4,random,val,number,ndcg,0.7076,0.6893,0.726,158
+2026-12-23 21:18,f83bdf4,random,val,number,ndcg@10,0.5287,0.5061,0.5514,158
+2026-12-23 21:18,f83bdf4,random,test,all,ndcg,0.7466,0.7439,0.7492,8956
+2026-12-23 21:18,f83bdf4,random,test,all,ndcg@10,0.5776,0.5743,0.5805,8956
+2026-12-23 21:18,f83bdf4,random,test,ordinary,ndcg,0.75,0.7468,0.753,7746
+2026-12-23 21:18,f83bdf4,random,test,ordinary,ndcg@10,0.5856,0.5821,0.589,7746
+2026-12-23 21:18,f83bdf4,random,test,negation,ndcg,0.7315,0.7203,0.7429,518
+2026-12-23 21:18,f83bdf4,random,test,negation,ndcg@10,0.4881,0.4729,0.5034,518
+2026-12-23 21:18,f83bdf4,random,test,number,ndcg,0.7299,0.7202,0.739,662
+2026-12-23 21:18,f83bdf4,random,test,number,ndcg@10,0.553,0.542,0.5641,662
