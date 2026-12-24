@@ -23,7 +23,7 @@ from product_search.retrieval.hnsw import EF
 from product_search.retrieval.recall import evaluate_recall
 
 DEPTH = 200  # products taken from each search
-K, WORDS = 60, 0.5  # WORDS is the weight of keyword search; meaning search has weight 1
+K, WORDS = 60, 0.75  # weight of keyword search (meaning search has 1), chosen with --tune
 GRID = [(k, words) for k in (10, 30, 60) for words in (0.5, 0.75, 1.0, 1.5)]
 TUNING = Path("results/hybrid_tuning.csv")
 
