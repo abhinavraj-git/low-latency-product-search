@@ -111,3 +111,6 @@ date,commit,run,fold,slice,metric,value,low,high,n
 2026-12-24 14:16,82a8cb7,hybrid-bge-small-esci,test,ordinary,recall@100,0.6894,0.6817,0.6972,7745
 2026-12-24 14:16,82a8cb7,hybrid-bge-small-esci,test,negation,recall@100,0.6153,0.5912,0.6391,518
 2026-12-24 14:16,82a8cb7,hybrid-bge-small-esci,test,number,recall@100,0.7548,0.7323,0.7775,662
+2026-12-24 14:18,1c78ba5,bge-small-esci,pilot_pairs,negation,pair_accuracy,0.62,0.48,0.76,50
+2026-12-24 14:18,1c78ba5,bge-small-esci,pilot_pairs,number,pair_accuracy,0.9697,0.9091,1.0,33
+2026-12-24 14:18,1c78ba5,bge-small-esci,pilot_pairs,control,pair_accuracy,1.0,1.0,1.0,17
