@@ -17,6 +17,7 @@ dependencies = [
     "bm25s>=0.2",
     "PyStemmer>=2.2",
     "tqdm>=4.66",
+    "faiss-cpu>=1.9",
 ]
 
 [project.optional-dependencies]
