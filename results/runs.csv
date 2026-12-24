@@ -63,3 +63,15 @@ date,commit,run,fold,slice,metric,value,low,high,n
 2026-12-23 22:18,8e47361,bge-reranker-v2-m3,pilot_pairs,negation,pair_accuracy,0.88,0.78,0.96,50
 2026-12-23 22:18,8e47361,bge-reranker-v2-m3,pilot_pairs,number,pair_accuracy,1.0,1.0,1.0,33
 2026-12-23 22:18,8e47361,bge-reranker-v2-m3,pilot_pairs,control,pair_accuracy,1.0,1.0,1.0,17
+2026-12-24 10:47,4966b30,bge-small,test,all,ndcg,0.8415,0.8384,0.8443,8956
+2026-12-24 10:47,4966b30,bge-small,test,all,ndcg@10,0.7302,0.726,0.7342,8956
+2026-12-24 10:47,4966b30,bge-small,test,ordinary,ndcg,0.8494,0.846,0.8526,7746
+2026-12-24 10:47,4966b30,bge-small,test,ordinary,ndcg@10,0.7458,0.7415,0.7498,7746
+2026-12-24 10:47,4966b30,bge-small,test,negation,ndcg,0.7559,0.7432,0.7693,518
+2026-12-24 10:47,4966b30,bge-small,test,negation,ndcg@10,0.527,0.506,0.5472,518
+2026-12-24 10:47,4966b30,bge-small,test,number,ndcg,0.8067,0.7958,0.8182,662
+2026-12-24 10:47,4966b30,bge-small,test,number,ndcg@10,0.6814,0.6661,0.698,662
+2026-12-24 10:48,4966b30,bge-small,test,all,recall@100,0.608,0.6005,0.616,8955
+2026-12-24 10:48,4966b30,bge-small,test,ordinary,recall@100,0.6127,0.6044,0.6206,7745
+2026-12-24 10:48,4966b30,bge-small,test,negation,recall@100,0.5161,0.4909,0.5409,518
+2026-12-24 10:48,4966b30,bge-small,test,number,recall@100,0.6298,0.6035,0.6553,662
