@@ -22,6 +22,7 @@ from product_search.retrieval.dense import EMBEDDINGS, exact_search, load_vector
 
 LINKS = 32  # links per product
 EF_BUILD = 200  # how widely to look for good links while building
+EF = 800  # chosen with --tune, see results/hnsw_tuning.csv
 EF_GRID = (100, 200, 400, 800)
 TUNING = Path("results/hnsw_tuning.csv")
 
