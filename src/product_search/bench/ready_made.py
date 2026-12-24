@@ -22,6 +22,10 @@ EMBEDDERS = {
         "BAAI/bge-small-en-v1.5",
         "Represent this sentence for searching relevant passages: ",
     ),
+    "bge-small-esci": (  # ours, from train_embedder
+        "checkpoints/bge-small-esci",
+        "Represent this sentence for searching relevant passages: ",
+    ),
 }
 # Rerankers read the query and the product together.
 RERANKERS = {
