@@ -20,7 +20,7 @@ from sentence_transformers import (
 )
 from sentence_transformers.sentence_transformer.evaluation import SentenceEvaluator
 from sentence_transformers.sentence_transformer.losses import (
-    MultipleNegativesRankingLoss,
+    CachedMultipleNegativesRankingLoss,
 )
 
 from product_search.evaluate import DATA, load_pairs
@@ -148,7 +148,8 @@ def main() -> None:
         model=model,
         args=settings,
         train_dataset=Dataset.from_polars(examples),
-        loss=MultipleNegativesRankingLoss(model),
+        # Same result as the full batch, but it goes through the GPU 64 examples at a time
+        loss=CachedMultipleNegativesRankingLoss(model, mini_batch_size=64),
         evaluator=evaluator,
     )
     trainer.train()
