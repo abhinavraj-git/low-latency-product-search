@@ -8,7 +8,6 @@ The full run is meant for a Kaggle GPU; --limit gives a quick check on any machi
 """
 
 import argparse
-import hashlib
 import json
 import time
 from pathlib import Path
@@ -18,16 +17,13 @@ import polars as pl
 import torch
 from sentence_transformers import SentenceTransformer
 
+from product_search.retrieval.dense import catalogue_id
+
 DATA = Path("data/processed")
 OUT = Path("data/embeddings")
 MODEL = "BAAI/bge-small-en-v1.5"
 INSTRUCTION = "Represent this sentence for searching relevant passages: "  # bge wants this on queries only
 MAX_TOKENS = 256
-
-
-def catalogue_id(product_ids: list[str]) -> str:
-    """Short fingerprint of the catalogue order, so vectors are never matched to the wrong products."""
-    return hashlib.sha256("\n".join(product_ids).encode()).hexdigest()[:12]
 
 
 def load_model(path: str) -> SentenceTransformer:
